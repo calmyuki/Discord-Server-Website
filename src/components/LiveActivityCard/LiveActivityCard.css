@@ -1,0 +1,852 @@
+/* ==========================================================
+   LIVE ACTIVITY CARD — PREMIUM DISCORD RICH PRESENCE STYLING
+   Aesthetic: Dark Obsidian · 16:5 Ratio · Smooth Ambient Motion
+   ========================================================== */
+
+/* ── Custom Properties & Tokens ── */
+:root {
+  --lac-bg-primary: #0c0d12;
+  --lac-bg-secondary: #13151b;
+  --lac-border: rgba(255, 255, 255, 0.08);
+  --lac-border-hover: rgba(255, 255, 255, 0.16);
+  --lac-text-primary: #f2f3f5;
+  --lac-text-muted: rgba(255, 255, 255, 0.52);
+  --lac-text-dim: rgba(255, 255, 255, 0.38);
+  --lac-radius: 16px;
+  --lac-avatar-size: 56px;
+  --lac-verified-color: #5865f2;
+  /* RPC circle geometry — change only here, everything syncs */
+  --rpc-circle-size: 40px;
+  --rpc-half: 20px;         /* half of circle size */
+  --rpc-notch-r: 22px;      /* mask notch radius = half + 2px gap */
+}
+
+/* ═══════════════════════════════════════════════════════════
+   1. ROOT CARD CONTAINER
+   ═══════════════════════════════════════════════════════════ */
+.live-activity-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 5.2;
+  min-height: 114px;
+  margin: 0;
+  border-radius: var(--lac-radius);
+  background-color: var(--lac-bg-primary);
+  border: 1px solid var(--lac-border);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: visible;
+  z-index: 1;
+  text-decoration: none;
+  color: var(--lac-text-primary);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  transform: translate3d(0, 0, 0);
+  animation: cardAmbientFloat 8s ease-in-out infinite alternate;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@keyframes cardAmbientFloat {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -2.5px, 0); }
+}
+
+.live-activity-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--lac-border-hover);
+  box-shadow:
+    0 24px 54px -14px rgba(0, 0, 0, 0.85),
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  z-index: 25;
+}
+
+.live-activity-card:active {
+  transform: translate3d(0, -1px, 0) scale(0.996);
+  transition-duration: 0.12s;
+}
+
+/* ── Top-Edge Luminous Sheen ── */
+.activity-card-sheen {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. BACKGROUND ACTIVITY BANNER & GRADIENTS
+   ═══════════════════════════════════════════════════════════ */
+.activity-banner-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--lac-radius);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  background-color: var(--lac-bg-primary);
+  contain: paint;
+  transform: translate3d(0, 0, 0);
+}
+
+.activity-banner-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.96;
+  filter: saturate(1.08) brightness(1.02);
+  transform: scale(1.02) translate3d(0, 0, 0);
+  animation: bannerSlowParallax 28s ease-in-out infinite alternate;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.live-activity-card:hover .activity-banner-img {
+  transform: scale(1.05) translate3d(0, -1%, 0);
+  opacity: 1;
+}
+
+.activity-banner-color-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+@keyframes bannerSlowParallax {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-1.5%, -1%, 0); }
+}
+
+.activity-banner-placeholder {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 25%, #1e2230 0%, var(--lac-bg-primary) 70%);
+  opacity: 0.6;
+}
+
+/* ── Banner Gradient Masks ── */
+.activity-banner-gradient-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 13, 18, 0.94) 0%,
+    rgba(12, 13, 18, 0.84) 22%,
+    rgba(12, 13, 18, 0.42) 44%,
+    rgba(12, 13, 18, 0.1) 62%,
+    transparent 78%
+  );
+  z-index: 2;
+}
+
+.activity-banner-gradient-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(12, 13, 18, 0.5) 0%, transparent 35%);
+  z-index: 2;
+}
+
+.activity-banner-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 70% 40%,
+    transparent 60%,
+    rgba(12, 13, 18, 0.4) 100%
+  );
+  z-index: 2;
+}
+
+/* ── Banner Glint Sweep — diagonal shimmer fires when banner image changes ── */
+.activity-banner-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.06) 55%,
+    transparent 70%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: bannerGlintSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bannerGlintSweep {
+  0%   { background-position: 200% 0; opacity: 0; }
+  15%  { opacity: 1; }
+  100% { background-position: -50% 0; opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. CARD CONTENT BODY
+   ═══════════════════════════════════════════════════════════ */
+.activity-card-body {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  min-height: 114px;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. PROFILE AVATAR & ORBIT SPARKLES
+   ═══════════════════════════════════════════════════════════ */
+.activity-avatar-anchor {
+  position: relative;
+  width: var(--avatar-size, 56px);
+  height: var(--avatar-size, 56px);
+  flex-shrink: 0;
+}
+
+.avatar-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.avatar-image-mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #17181f;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6),
+              0 0 16px rgba(255, 255, 255, 0.05);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.live-activity-card:hover .avatar-image-mask {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7),
+              0 0 22px rgba(255, 255, 255, 0.12);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.15s ease;
+}
+
+/* ── Avatar Flip — triggers when avatar src prop changes ── */
+.avatar-flip-anim {
+  animation: avatarFlipIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes avatarFlipIn {
+  0%   { transform: rotateY(90deg) scale(0.85); opacity: 0; }
+  55%  { transform: rotateY(-8deg) scale(1.04); opacity: 1; }
+  75%  { transform: rotateY(4deg) scale(0.99); }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+/* Optional Discord APNG/PNG Avatar Decoration Frame */
+.avatar-decoration-overlay {
+  position: absolute;
+  top: -12%;
+  left: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.avatar-luminous-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+/* ── Delicate Orbit Sparkles / Particles ── */
+.avatar-sparkles-field {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  z-index: 1;
+  contain: strict;
+}
+
+.sparkle-particle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 8px;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.8), 0 0 8px rgba(110, 168, 254, 0.6);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sparkleOrbitDrift 5s ease-in-out infinite;
+}
+
+.sparkle-particle.p1 { top: 6%;  left: -4%;  font-size: 8px; animation-delay: 0s;   animation-duration: 5.4s; }
+.sparkle-particle.p2 { top: -6%; right: 14%; font-size: 7px; color: #ffb8d0; animation-delay: 1.2s; animation-duration: 4.8s; }
+.sparkle-particle.p3 { bottom: 10%; left: -5%; font-size: 8px; color: #8ed0ff; animation-delay: 2.1s; animation-duration: 6s; }
+.sparkle-particle.p4 { top: 48%; right: -6%; font-size: 6px; animation-delay: 3s;   animation-duration: 5.2s; }
+.sparkle-particle.p5 { bottom: 0%; right: 4%; font-size: 7px; color: #c4b5fd; animation-delay: 3.8s; animation-duration: 5.8s; }
+
+@keyframes sparkleOrbitDrift {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  30%  { opacity: 0.85; transform: translate3d(2px, -3px, 0) scale(1); }
+  70%  { opacity: 0.6; transform: translate3d(-2px, -6px, 0) scale(0.85); }
+  100% { opacity: 0; transform: translate3d(1px, -9px, 0) scale(0.5); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. STATUS INDICATOR
+   ═══════════════════════════════════════════════════════════ */
+.activity-status-indicator {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: var(--indicator-size, 17px);
+  height: var(--indicator-size, 17px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.status-badge-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--status-color, #23a55a);
+  border: 2.5px solid var(--lac-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.status-symbol-icon {
+  width: 58%;
+  height: 58%;
+}
+
+.status-pulse-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--status-color, #23a55a);
+  opacity: 0;
+  pointer-events: none;
+  animation: statusOrganicPulse 3.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes statusOrganicPulse {
+  0%   { transform: scale(0.85); opacity: 0.85; }
+  45%  { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. ACTIVITY CONTENT COLUMN & TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════ */
+.activity-content-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.activity-primary-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.activity-display-name {
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-weight: 700;
+  color: var(--lac-text-primary);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-verified-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lac-verified-color);
+  flex-shrink: 0;
+}
+
+.activity-verified-icon {
+  filter: drop-shadow(0 0 6px rgba(88, 101, 242, 0.45));
+}
+
+.activity-clan-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1.5px 5.5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--lac-text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.activity-role-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1.5px 6.5px;
+  border-radius: 5px;
+  background: rgba(255, 77, 141, 0.14);
+  border: 1px solid rgba(255, 77, 141, 0.28);
+  color: #ff85b3;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.activity-secondary-line {
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+}
+
+.activity-username {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--lac-text-muted);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.activity-tertiary-line {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.activity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(20, 22, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.activity-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-custom-icon-img {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.activity-pill-text-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-pill-title { font-weight: 600; color: rgba(255, 255, 255, 0.88); }
+.activity-pill-sep   { color: var(--lac-text-dim); }
+.activity-pill-sub   { font-weight: 400; color: var(--lac-text-muted); overflow: hidden; text-overflow: ellipsis; }
+
+.activity-pill-time {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--lac-text-dim);
+  padding-left: 3px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8. EXPANDABLE DRAWER
+   ═══════════════════════════════════════════════════════════ */
+.activity-card-drawer {
+  position: relative;
+  z-index: 4;
+  padding: 10px 18px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 11, 15, 0.85);
+  animation: drawerSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.drawer-inner { display: flex; flex-direction: column; gap: 4px; }
+.drawer-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; color: var(--lac-text-dim); text-transform: uppercase; }
+.drawer-text  { font-size: 0.78rem; color: var(--lac-text-muted); margin: 0; line-height: 1.35; }
+
+/* ═══════════════════════════════════════════════════════════
+   9. RPC ACTIVITY CIRCLE — BOTTOM-RIGHT INSIDE CARD
+   ═══════════════════════════════════════════════════════════ */
+.activity-rpc-anchor {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-rpc-cutout {
+  position: relative;
+  width: var(--rpc-circle-size);
+  height: var(--rpc-circle-size);
+  border-radius: 50%;
+  background: #141518;
+  /* Outer ring that visually "frames" the notch edge */
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 0 0 2px var(--lac-bg-primary),        /* gap ring matching card bg */
+    0 4px 18px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.activity-rpc-anchor:hover .activity-rpc-cutout,
+.activity-rpc-anchor:focus-within .activity-rpc-cutout {
+  transform: scale(1.14);
+  border-color: var(--rpc-color, #5865f2);
+  box-shadow:
+    0 0 0 2px var(--lac-bg-primary),
+    0 0 18px var(--rpc-glow, rgba(88, 101, 242, 0.45)),
+    0 6px 22px rgba(0, 0, 0, 0.75);
+}
+
+.activity-rpc-cutout-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.activity-rpc-fallback-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rpc-color, #f2f3f5);
+}
+
+/* Mini indicator dot bottom-right of circle */
+.activity-rpc-mini-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--lac-bg-primary);
+  box-shadow: 0 0 0 1.5px var(--lac-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-spotify-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #1DB954;
+  box-shadow: 0 0 6px #1DB954;
+  animation: pulseRpcDot 1.5s infinite alternate;
+}
+
+.mini-activity-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px currentColor;
+}
+
+@keyframes pulseRpcDot {
+  0%   { transform: scale(0.85); opacity: 0.8; }
+  100% { transform: scale(1.2);  opacity: 1; }
+}
+
+/* ── Tooltip — appears ABOVE the circle ── */
+.activity-rpc-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: -4px;
+  transform: translateY(6px) scale(0.96);
+  width: 220px;
+  background: rgba(14, 15, 20, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.22s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.activity-rpc-anchor:hover .activity-rpc-tooltip,
+.activity-rpc-anchor:focus-within .activity-rpc-tooltip,
+.activity-rpc-tooltip.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Arrow pointing DOWN toward the circle */
+.activity-rpc-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: 16px;
+  transform: rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: rgba(14, 15, 20, 0.97);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.activity-rpc-tt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.activity-rpc-tt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.activity-rpc-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.activity-rpc-wave .wave-bar {
+  width: 2.5px;
+  background: #1DB954;
+  border-radius: 1px;
+  animation: rpcWavePulse 0.9s ease-in-out infinite alternate;
+}
+
+.activity-rpc-wave .bar-1 { height: 5px;  animation-delay: 0.1s; }
+.activity-rpc-wave .bar-2 { height: 11px; animation-delay: 0.3s; }
+.activity-rpc-wave .bar-3 { height: 7px;  animation-delay: 0.2s; }
+
+@keyframes rpcWavePulse {
+  0%   { transform: scaleY(0.4); }
+  100% { transform: scaleY(1); }
+}
+
+.activity-rpc-tt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.activity-rpc-tt-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f2f3f5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.activity-rpc-tt-subtitle {
+  font-size: 0.74rem;
+  color: #949ba4;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+/* Spotify progress bar */
+.activity-rpc-progress-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.activity-rpc-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.activity-rpc-progress-bar {
+  height: 100%;
+  background: #1DB954;
+  border-radius: 999px;
+  transition: width 0.3s linear;
+}
+
+.activity-rpc-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: #80848e;
+  font-family: monospace;
+}
+
+.activity-rpc-elapsed {
+  font-size: 0.68rem;
+  color: #80848e;
+  font-family: monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10. RESPONSIVE ADJUSTMENTS
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .live-activity-card {
+    aspect-ratio: auto;
+    min-height: 100px;
+    border-radius: 14px;
+  }
+
+  .activity-card-body {
+    padding: 12px 16px;
+    gap: 13px;
+    min-height: 100px;
+  }
+
+  .activity-avatar-anchor { --avatar-size: 50px; }
+
+  .activity-banner-img {
+    width: 100%;
+    object-position: center center;
+  }
+
+  .activity-banner-gradient-left {
+    background: linear-gradient(
+      90deg,
+      rgba(12, 13, 18, 0.94) 0%,
+      rgba(12, 13, 18, 0.82) 30%,
+      rgba(12, 13, 18, 0.38) 55%,
+      transparent 80%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .live-activity-card {
+    border-radius: 13px;
+    min-height: 94px;
+  }
+
+  .activity-card-body {
+    padding: 10px 14px;
+    gap: 11px;
+    min-height: 94px;
+  }
+
+  .activity-avatar-anchor { --avatar-size: 46px; }
+
+  .activity-display-name { font-size: 0.94rem; }
+  .activity-username     { font-size: 0.74rem; }
+  .activity-pill         { padding: 2px 7px; }
+  .activity-pill-text-wrap { font-size: 0.68rem; }
+
+  .activity-rpc-cutout {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -1,0 +1,10 @@
+# Mellow Cafe Robots.txt
+# https://mellowcafe.site/
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /.data/
+
+# Canonical XML Sitemap
+Sitemap: https://mellowcafe.site/sitemap.xml

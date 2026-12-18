@@ -1,0 +1,464 @@
+/* ══════════════════════════════════════════════════
+   MINIMALIST DYNAMIC NAVBAR (DESKTOP & MOBILE)
+   ══════════════════════════════════════════════════ */
+
+.dynamic-header {
+  position: fixed;
+  top: 16px; 
+  left: 0; 
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* ─── Minimal Floating Pill ─── */
+.navbar-container-shell {
+  position: relative;
+  display: inline-flex;
+  border-radius: 999px;
+  pointer-events: auto;
+  user-select: none;
+  animation: navFadeDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-width: 100%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes navFadeDown {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.normal-navbar {
+  position: relative;
+  z-index: 5;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 6px;
+  height: 42px;
+  border-radius: 999px;
+
+  background: rgba(14, 6, 13, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+
+  box-shadow: 
+    0 12px 32px rgba(0, 0, 0, 0.5), 
+    0 0 1px rgba(255, 255, 255, 0.2);
+
+  transform: translate3d(0, 0, 0);
+  transition: border-color 0.2s ease, background 0.2s ease;
+  box-sizing: border-box;
+}
+
+.normal-navbar:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(15, 6, 14, 0.85);
+}
+
+/* ─── Cat Avatar ─── */
+.navbar-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.navbar-brand-name-mobile {
+  display: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.dynamic-catAvatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #1c0816;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dynamic-catAvatar:hover {
+  transform: scale(1.06);
+  border-color: rgba(255, 133, 179, 0.6);
+}
+
+.dynamic-catLottie {
+  width: 64px;
+  height: 64px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -46%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dynamic-catLottie svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* ─── Hairline Divider ─── */
+.dynamic-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+}
+
+/* ══════════════════════════════════════════════════
+   DESKTOP NAV LINKS
+   ══════════════════════════════════════════════════ */
+.dynamic-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2px;
+}
+
+.dynamic-link-item {
+  display: flex;
+}
+
+.dynamic-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  border-radius: 999px;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.dynamic-link-text {
+  position: relative;
+  z-index: 2;
+}
+
+.dynamic-link:hover {
+  color: #ffffff;
+}
+
+.dynamic-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dynamic-activeDot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ff85b3;
+}
+
+.dynamic-soon-badge {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ff75a0;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 77, 141, 0.14);
+  border: 1px solid rgba(255, 77, 141, 0.28);
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+/* ─── Mobile Slide Trigger Button (Hidden on Desktop) ─── */
+.mobile-slide-trigger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.mobile-slide-trigger-btn:hover,
+.mobile-slide-trigger-btn:active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ══════════════════════════════════════════════════
+   MINIMALIST SIDE SLIDE MECHANISM (DRAWER)
+   ══════════════════════════════════════════════════ */
+.mobile-side-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.mobile-side-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-side-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(290px, 80vw);
+  z-index: 9999;
+  background: rgba(11, 4, 10, 0.94);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.7);
+  
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 32px;
+  box-sizing: border-box;
+
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+}
+
+.mobile-side-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Drawer Header */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.drawer-brand-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.drawer-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  touch-action: manipulation;
+}
+
+.drawer-close-btn:hover,
+.drawer-close-btn:active {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Minimalist Nav Links List */
+.drawer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.drawer-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: left;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.drawer-nav-item:active {
+  opacity: 0.6;
+}
+
+.drawer-nav-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: -0.01em;
+  transition: color 0.18s ease;
+}
+
+.drawer-nav-item:hover .drawer-nav-label,
+.drawer-nav-item.active .drawer-nav-label {
+  color: #ffffff;
+}
+
+.drawer-soon-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ff85b3;
+  opacity: 0.8;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 77, 141, 0.1);
+}
+
+.drawer-active-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff85b3;
+}
+
+/* Drawer Minimal Footer */
+.drawer-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.drawer-discord-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.drawer-discord-link:hover,
+.drawer-discord-link:active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.drawer-arrow {
+  font-size: 0.9rem;
+  opacity: 0.6;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.drawer-discord-link:hover .drawer-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE PHONE BREAKPOINT (<= 768px)
+   ══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .dynamic-header {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding: 0 16px;
+  }
+
+  .navbar-container-shell {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .normal-navbar {
+    width: 100%;
+    height: 42px;
+    padding: 4px 10px 4px 6px;
+    justify-content: space-between;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .navbar-brand-name-mobile {
+    display: inline-block;
+  }
+
+  .mobile-slide-trigger-btn {
+    display: flex;
+  }
+}
+

@@ -1,0 +1,276 @@
+/* ==========================================================================
+   MELLOW CAFÉ - LUXURY SOUND MUTE / UNMUTE BUTTON (BOTTOM RIGHT)
+   ========================================================================== */
+
+.sound-toggle-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  user-select: none;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Base Floating Pill / Button */
+.sound-toggle-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: rgba(14, 8, 16, 0.86);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  
+  border: 1px solid rgba(255, 77, 141, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  
+  box-shadow: 
+    0 10px 28px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(255, 77, 141, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  transition: 
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ambient Backglow */
+.sound-btn-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 77, 141, 0.25) 0%, transparent 70%);
+  opacity: 0.5;
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.25s ease;
+}
+
+/* Hover & Active States */
+.sound-toggle-btn:hover {
+  transform: scale(1.06) translateY(-2px);
+  background: rgba(22, 10, 24, 0.94);
+  border-color: rgba(255, 77, 141, 0.55);
+  box-shadow: 
+    0 14px 34px rgba(0, 0, 0, 0.75),
+    0 0 24px rgba(255, 77, 141, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.sound-toggle-btn:hover .sound-btn-glow {
+  opacity: 0.9;
+}
+
+.sound-toggle-btn:active {
+  transform: scale(0.96) translateY(0);
+}
+
+/* Pulse Ring Animation when sound is active */
+.sound-btn-pulse-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 77, 141, 0.6);
+  pointer-events: none;
+  animation: soundPulseRing 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@keyframes soundPulseRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+/* Button Content Alignment */
+.sound-btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+/* Icon Container */
+.sound-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.sound-icon.icon-active {
+  color: #ff6ea7;
+  filter: drop-shadow(0 0 8px rgba(255, 77, 141, 0.75));
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sound-icon.icon-muted {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sound-toggle-btn:hover .sound-icon.icon-active {
+  color: #ff94c2;
+  transform: scale(1.08);
+}
+
+.sound-toggle-btn:hover .sound-icon.icon-muted {
+  color: #ff6b8b;
+  transform: scale(1.08);
+}
+
+/* 3-Bar Equalizer Mini Graphic */
+.sound-mini-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  padding: 0 1px;
+}
+
+.sound-mini-eq .eq-bar {
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ff85b3 0%, #ff3377 100%);
+  box-shadow: 0 0 6px rgba(255, 77, 141, 0.5);
+  transition: height 0.2s ease;
+}
+
+.sound-mini-eq.eq-playing .bar-1 {
+  height: 9px;
+  animation: eqBounce1 0.85s ease-in-out infinite alternate;
+}
+
+.sound-mini-eq.eq-playing .bar-2 {
+  height: 14px;
+  animation: eqBounce2 0.7s ease-in-out infinite alternate;
+}
+
+.sound-mini-eq.eq-playing .bar-3 {
+  height: 11px;
+  animation: eqBounce3 0.95s ease-in-out infinite alternate;
+}
+
+.sound-mini-eq.eq-idle .bar-1 { height: 4px; opacity: 0.6; }
+.sound-mini-eq.eq-idle .bar-2 { height: 6px; opacity: 0.6; }
+.sound-mini-eq.eq-idle .bar-3 { height: 4px; opacity: 0.6; }
+
+@keyframes eqBounce1 {
+  0%   { height: 3px; }
+  100% { height: 12px; }
+}
+
+@keyframes eqBounce2 {
+  0%   { height: 14px; }
+  100% { height: 4px; }
+}
+
+@keyframes eqBounce3 {
+  0%   { height: 5px; }
+  100% { height: 13px; }
+}
+
+/* Muted Badge Text */
+.sound-muted-badge {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  padding-left: 2px;
+  transition: color 0.2s ease;
+}
+
+.sound-toggle-btn:hover .sound-muted-badge {
+  color: #ff6b8b;
+}
+
+/* Floating Tooltip */
+.sound-toggle-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(14, 6, 16, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 77, 141, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+  
+  opacity: 0;
+  transform: translateY(6px) scale(0.94);
+  transition: 
+    opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sound-toggle-btn:hover .sound-toggle-tooltip,
+.sound-toggle-btn:focus-visible .sound-toggle-tooltip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Keyboard hint chip */
+.sound-kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: 4px;
+  background: rgba(255, 77, 141, 0.2);
+  border: 1px solid rgba(255, 77, 141, 0.4);
+  color: #ff9ec7;
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE PHONE OPTIMIZATIONS
+   ══════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .sound-toggle-wrapper {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    right: calc(env(safe-area-inset-right, 0px) + 16px);
+  }
+
+  .sound-toggle-btn {
+    height: 40px;
+    padding: 0 11px 0 9px;
+  }
+
+  .sound-toggle-tooltip {
+    display: none; /* Hide hover tooltip on touch devices */
+  }
+}

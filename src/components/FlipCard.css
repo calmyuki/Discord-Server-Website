@@ -1,0 +1,197 @@
+/* =========================================================
+   FlipCard  —  Black front / White back  + Bouncy Spring
+   ========================================================= */
+
+.fc-scene {
+  perspective: 1000px;
+  cursor: pointer;
+  /* centre inside parent */
+  display: inline-block;
+  contain: layout style;
+}
+
+/* ── card wrapper ── */
+.fc-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  /* Bouncy spring via cubic-bezier overshoot */
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 20px;
+}
+
+/* flipped state */
+.fc-card--flipped {
+  transform: rotateY(180deg) translateZ(0);
+}
+
+/* subtle idle float */
+.fc-scene:not(:focus-visible) .fc-card:not(.fc-card--flipped) {
+  animation: fc-float 3.5s ease-in-out infinite;
+}
+
+@keyframes fc-float {
+  0%, 100% { transform: rotateY(0deg) translateY(0) translateZ(0); }
+  50%       { transform: rotateY(0deg) translateY(-6px) translateZ(0); }
+}
+
+/* hover wobble hint (only when not flipped) */
+.fc-scene:hover .fc-card:not(.fc-card--flipped) {
+  animation: none;
+  transform: rotateY(8deg) scale(1.02) translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── shared face styles ── */
+.fc-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── FRONT — Black ── */
+.fc-face--front {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ── BACK — White ── */
+.fc-face--back {
+  background: #f8f8f8;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: rotateY(180deg) translateZ(0);
+}
+
+/* ── Glint Sheen on FlipCard ── */
+.fc-face::after {
+  content: '';
+  position: absolute;
+  top: -120%;
+  left: -120%;
+  width: 90%;
+  height: 340%;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(20, 0, 16, 0.7) 42%,
+    rgba(255, 42, 110, 0.35) 47%,
+    rgba(255, 77, 141, 0.95) 49.3%,
+    rgba(255, 240, 246, 1) 50%,
+    rgba(255, 77, 141, 0.95) 50.7%,
+    rgba(255, 42, 110, 0.35) 53%,
+    rgba(20, 0, 16, 0.7) 58%,
+    rgba(0, 0, 0, 0) 70%,
+    transparent 100%
+  );
+  transform: translate3d(-140%, -70%, 0) rotate(25deg);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.fc-scene:hover .fc-face::after,
+.fc-card--flipped .fc-face--back::after {
+  opacity: 1;
+  animation: fcGlintSweep 1.2s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes fcGlintSweep {
+  0% {
+    transform: translate3d(-140%, -70%, 0) rotate(25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(240%, 120%, 0) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* ── inner content ── */
+.fc-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* label — front */
+.fc-label {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 10%, #ff8db3 55%, #ff4d8d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* label — back (dark text) */
+.fc-label--dark {
+  background: linear-gradient(135deg, #1a0414 10%, #b81b5c 60%, #ff4d8d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* hint text */
+.fc-hint {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.fc-hint--dark {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ── accessibility focus ring ── */
+.fc-scene:focus-visible {
+  outline: none;
+}
+.fc-scene:focus-visible .fc-card {
+  box-shadow: 0 0 0 3px #ff4d8d;
+}
+/* ── image styling ── */
+.fc-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}

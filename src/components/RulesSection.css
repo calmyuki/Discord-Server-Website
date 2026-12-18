@@ -1,0 +1,200 @@
+/* ==========================================================================
+   MELLOW CAFE — RULES SECTION
+   Minimalist Editorial Style:
+   - No glassmorphism, no backdrop blur
+   - No curved bento grids or bubbled cards
+   - Flat dark palette matching site theme (#070106, #ff4d8d, #cba3b8)
+   - Sharp clean hairline dividers & refined typography
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+
+.rules-page {
+  width: 100%;
+  min-height: calc(100vh - 160px);
+  padding: 130px 28px 90px;
+  background: #070106;
+  color: #fff0f5;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.rules-inner {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rules-inner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ──────────────────────────────────
+   HEADER
+   ────────────────────────────────── */
+.rules-top-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid #1e0c16;
+  padding-bottom: 28px;
+}
+
+.rules-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cba3b8;
+}
+
+.rules-main-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.rules-intro-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #a18595;
+  margin: 0;
+  max-width: 640px;
+}
+
+/* ──────────────────────────────────
+   RULES LIST (MINIMALIST 2-COL GRID)
+   ────────────────────────────────── */
+.rules-list-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+  row-gap: 0;
+}
+
+.rule-row-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid #160a10;
+  transition: border-color 0.25s ease;
+}
+
+.rule-row-item:hover {
+  border-bottom-color: #2a0f1e;
+}
+
+.rule-number-col {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.rule-num-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ff4d8d;
+  letter-spacing: -0.01em;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.rule-row-item:hover .rule-num-text {
+  transform: translateX(2px);
+}
+
+.rule-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-heading-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.rule-row-item:hover .rule-heading-text {
+  color: #ffb8d0;
+}
+
+.rule-desc-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #a18595;
+  margin: 0;
+}
+
+/* ──────────────────────────────────
+   FINAL NOTE (MINIMALIST CALLOUT)
+   ────────────────────────────────── */
+.rules-final-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 24px;
+  border-left: 2px solid #ff4d8d;
+  background: #0d020a;
+  border-radius: 0;
+}
+
+.final-note-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff4d8d;
+  margin: 0;
+}
+
+.final-note-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #cba3b8;
+  margin: 0;
+}
+
+/* ──────────────────────────────────
+   RESPONSIVE
+   ────────────────────────────────── */
+@media (max-width: 768px) {
+  .rules-page {
+    padding: 100px 20px 60px;
+  }
+
+  .rules-inner {
+    gap: 36px;
+  }
+
+  .rules-list-container {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .rule-row-item {
+    padding: 18px 0;
+  }
+}

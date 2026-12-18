@@ -1,0 +1,535 @@
+/* ==========================================================================
+   MELLOW CAFE - UNIFIED DARKISH PINK TEXTURE & FLOATING ANGEL HALO ON 'L'
+   ========================================================================== */
+
+.mellow-hero-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: auto;
+  background-color: #000000;
+}
+
+/* ─── Hero Exclusive Video Background & Twilight Color Grading ─── */
+.hero-video-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) contrast(1.2);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.hero-grading-dark-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.hero-grading-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+}
+
+.hero-grading-pink-atmosphere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 43, 107, 0.22) 0%, rgba(133, 15, 62, 0.08) 50%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Seamless bottom fade into OLED pure black */
+.hero-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 50%, #000000 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Sophisticated Ambient Lighting ─── */
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ambient-spotlight {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+.spotlight-pink {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(184, 36, 93, 0.4) 0%, rgba(184, 36, 93, 0.14) 40%, transparent 70%);
+  top: 25%;
+  left: 22%;
+  animation: spotBreathe 10s ease-in-out infinite alternate;
+}
+
+.spotlight-rose {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(133, 15, 62, 0.4) 0%, rgba(133, 15, 62, 0.14) 40%, transparent 70%);
+  bottom: 25%;
+  right: 22%;
+  animation: spotBreathe 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes spotBreathe {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.28; }
+  100% { transform: translate3d(30px, -20px, 0) scale(1.15); opacity: 0.42; }
+}
+
+/* ─── Center Content Container ─── */
+.hero-center-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0 auto;
+}
+
+/* ─── MAIN BRAND TITLE "MELLOW CAFE" ─── */
+.brand-showcase-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(24px, 3.5vw, 42px);
+}
+
+
+.mellow-cafe-brand-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Titan One', 'Fredoka', cursive, sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+  padding: 0;
+  cursor: default;
+  gap: clamp(4px, 1vw, 14px);
+}
+
+/* ─── WORD WRAPPERS (Safely isolates drop-shadow from background-clip for Safari/WebKit) ─── */
+.brand-word-wrapper {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  filter: 
+    drop-shadow(0 0 14px rgba(255, 77, 141, 0.28))
+    drop-shadow(0 12px 28px rgba(0, 0, 0, 0.92));
+  -webkit-filter: 
+    drop-shadow(0 0 14px rgba(255, 77, 141, 0.28))
+    drop-shadow(0 12px 28px rgba(0, 0, 0, 0.92));
+  transition: filter 0.35s ease, -webkit-filter 0.35s ease;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.mellow-hero-stage:hover .brand-word-wrapper {
+  filter: 
+    drop-shadow(0 0 18px rgba(255, 77, 141, 0.38))
+    drop-shadow(0 12px 30px rgba(0, 0, 0, 0.95));
+  -webkit-filter: 
+    drop-shadow(0 0 18px rgba(255, 77, 141, 0.38))
+    drop-shadow(0 12px 30px rgba(0, 0, 0, 0.95));
+}
+
+.mellow-word-wrapper {
+  position: relative;
+}
+
+.cafe-word-wrapper {
+  position: relative;
+}
+
+/* ─── CHUNKY BUBBLE PINK GRADIENT (MATCHING MELLOW CAFE LOGO) ─── */
+.word-brand {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.hero-wave-letter {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffa3c4 0%,
+    #ff6299 22%,
+    #e91e63 48%,
+    #ad1457 74%,
+    #5c0029 92%,
+    #880e4f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #ff6299;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transform-origin: center bottom;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  animation: heroLetterWaveBounce 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: calc(var(--letter-index, 0) * 0.085s);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Fallback for browsers that don't support text clipping */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .word-brand,
+  .hero-wave-letter {
+    color: #ff6299;
+    -webkit-text-fill-color: #ff6299;
+  }
+}
+
+/* Interactive hover enhancement */
+@media (hover: hover) {
+  .hero-wave-letter:hover {
+    transform: translateY(clamp(-26px, -3vw, -16px)) scale(1.12);
+    cursor: default;
+  }
+}
+
+/* Accessible reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave-letter {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ─── WORD 1: MELLOW (Centerpiece — large puffy bubble font) ─── */
+.word-mellow {
+  font-size: clamp(4.8rem, 12.5vw, 10.2rem);
+  letter-spacing: 0.02em;
+}
+
+/* ─── WORD 2: CAFE (Positioned down of Mellow — chunky & balanced) ─── */
+.word-cafe {
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  letter-spacing: 0.14em;
+  padding-left: 0.14em; /* Compensate for wide letter spacing to maintain center */
+}
+
+@keyframes chromeRoseSweep {
+  0%   { background-position: 50% 0%; }
+  100% { background-position: 50% 100%; }
+}
+
+/* ─── HERO WAVE BOUNCE (ALPHABET BY ALPHABET) ─── */
+@keyframes heroLetterWaveBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  14% {
+    /* Fast leap up with vertical stretch */
+    transform: translate3d(0, clamp(-18px, -2.4vw, -11px), 0) scale(0.95, 1.07);
+  }
+  28% {
+    /* Apex / crest of the wave with slight hang */
+    transform: translate3d(0, clamp(-22px, -2.8vw, -14px), 0) scale(1.02, 1.02);
+  }
+  42% {
+    /* Touchdown on baseline with juicy squash */
+    transform: translate3d(0, clamp(3px, 0.4vw, 5px), 0) scale(1.06, 0.94);
+  }
+  56% {
+    /* Secondary gentle mini-rebound */
+    transform: translate3d(0, clamp(-5px, -0.6vw, -3px), 0) scale(0.99, 1.01);
+  }
+  70% {
+    /* Settle cleanly back to baseline */
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+/* ─── HERO ACTION BUTTON: JOIN NOW ─── */
+.hero-action-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+}
+
+.hero-join-now-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 34px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff4d8d 0%, #b81b5c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 
+    0 8px 28px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(255, 77, 141, 0.35),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+  transform: translateZ(0);
+}
+
+.hero-join-now-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 
+    0 12px 36px rgba(0, 0, 0, 0.8),
+    0 0 32px rgba(255, 77, 141, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.hero-join-now-btn:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+.join-btn-discord-icon {
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+}
+
+.join-btn-text {
+  letter-spacing: 0.03em;
+}
+
+.join-btn-arrow {
+  font-size: 0.95rem;
+  transition: transform 0.25s ease;
+}
+
+.hero-join-now-btn:hover .join-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Diagonal glint shimmer across button on hover */
+.join-btn-shimmer {
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 80%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.hero-join-now-btn:hover .join-btn-shimmer {
+  transform: translateX(350%) rotate(25deg);
+}
+
+
+/* ══════════════════════════════════════════════════
+   CELESTIAL FLOATING ANGEL HALO (ON 'L')
+   ══════════════════════════════════════════════════ */
+.angel-floating-halo-wrapper {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(62px, 8.2vw, 105px);
+  height: clamp(25px, 3.2vw, 42px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 30;
+  animation: angelHaloFloat 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes angelHaloFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px) rotate(-1.5deg);
+  }
+}
+
+/* ─── Outer Luminous Radiance Aura ─── */
+.halo-radiance-aura {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 235, 59, 0.35) 0%,
+    rgba(255, 133, 179, 0.25) 45%,
+    transparent 75%
+  );
+  filter: blur(8px);
+  opacity: 0.85;
+  animation: haloAuraBreathe 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes haloAuraBreathe {
+  0%   { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.14); opacity: 1; }
+}
+
+/* ─── Primary Glowing Halo Torus Ring ─── */
+.halo-ring-torus {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 249, 230, 0.3) 0%,
+    rgba(255, 215, 0, 0.15) 50%,
+    transparent 70%
+  );
+  transform: rotateX(72deg) rotate(-4deg);
+  box-shadow: 
+    0 0 14px #ffffff,
+    0 0 26px rgba(255, 215, 0, 0.9),
+    0 0 42px rgba(255, 42, 133, 0.7),
+    inset 0 0 10px #ffffff;
+  animation: haloTorusGleam 3s ease-in-out infinite alternate;
+}
+
+/* Inner Specular Bevel Line */
+.halo-ring-inner {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 235, 59, 0.8);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes haloTorusGleam {
+  0% {
+    box-shadow: 
+      0 0 12px #ffffff,
+      0 0 22px rgba(255, 215, 0, 0.75),
+      0 0 34px rgba(255, 42, 133, 0.5),
+      inset 0 0 8px #ffffff;
+  }
+  100% {
+    box-shadow: 
+      0 0 20px #ffffff,
+      0 0 34px rgba(255, 223, 70, 1),
+      0 0 54px rgba(255, 42, 133, 0.85),
+      inset 0 0 14px #ffffff;
+  }
+}
+
+/* ─── Subtle Ethereal Sparkles ─── */
+.halo-sparkle {
+  position: absolute;
+  color: #fff9e6;
+  font-size: 0.72rem;
+  text-shadow: 0 0 8px #ffd700, 0 0 14px #ff85b3;
+  pointer-events: none;
+  animation: sparkleTwinkleLoop 2.4s ease-in-out infinite;
+}
+
+.sparkle-left {
+  top: -8px;
+  left: 6%;
+  animation-delay: 0s;
+}
+
+.sparkle-right {
+  bottom: -4px;
+  right: 8%;
+  font-size: 0.85rem;
+  color: #ffffff;
+  animation-delay: 1.2s;
+}
+
+@keyframes sparkleTwinkleLoop {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(90deg);
+    filter: drop-shadow(0 0 8px #ffffff);
+  }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .word-mellow {
+    font-size: clamp(3.4rem, 14vw, 5.8rem);
+  }
+
+  .word-cafe {
+    font-size: clamp(1.8rem, 6.8vw, 2.9rem);
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;
+  }
+
+  .angel-floating-halo-wrapper {
+    top: -22%;
+    width: clamp(52px, 14vw, 76px);
+    height: clamp(22px, 6vw, 34px);
+  }
+}
+

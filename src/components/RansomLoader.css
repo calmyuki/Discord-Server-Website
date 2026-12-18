@@ -1,0 +1,1405 @@
+/* ==========================================================
+   MELLOW CAFÉ — CINEMATIC MUSIC VIDEO LOADING SCREEN
+   Lil Tecca — Ransom (0-13s)
+   Full: Particles · Scanlines · Chroma · VHS Grain · 3D Orbs
+         Perspective Grid Tunnel · Beat Pulse · Camera Shake
+   ========================================================== */
+/* ─── Stage CSS custom properties ─────────────────────────── */
+.ransom-loader-wrapper {
+  --stage-accent:  #ff4d8d;
+  --stage-accent2: #c2185b;
+}
+.ransom-loader-wrapper.stage-want   { --stage-accent: #ff2a6e; --stage-accent2: #ff6b9d; }
+.ransom-loader-wrapper.stage-ghost  { --stage-accent: #00e5ff; --stage-accent2: #4dd0e1; }
+.ransom-loader-wrapper.stage-blow   { --stage-accent: #ff8400; --stage-accent2: #ffb300; }
+.ransom-loader-wrapper.stage-ransom { --stage-accent: #b437ff; --stage-accent2: #ce93d8; }
+.ransom-loader-wrapper.stage-gone   { --stage-accent: #7090ff; --stage-accent2: #4fc3f7; }
+
+/* ─── Root wrapper ───────────────────────────────────────── */
+.ransom-loader-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  background-color: #000000;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', 'Outfit', -apple-system, sans-serif;
+  color: #fff;
+  transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 1.1s;
+  will-change: opacity, transform, background-color;
+}
+
+.ransom-loader-wrapper.loader-complete {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.04) translateY(-8px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.8s;
+}
+
+/* ─── Beat Pulse (130 BPM bass kick handled on 3D elements) ──────────── */
+.ransom-loader-wrapper.beat-pulse {
+  /* Internal 3D camera rig and photo wrappers react directly with zero viewport jitter */
+}
+
+/* ==========================================================
+   HEAVY CPU/GPU OVERLAYS DISABLED FOR ZERO-LAG PERFORMANCE
+   ========================================================== */
+.mv-particles,
+.mv-scanlines,
+.mv-chroma,
+.mv-noise {
+  display: none !important;
+}
+
+/* ==========================================================
+   BACKGROUND REMOVED — PURE CINEMATIC VOID
+   All distracting colored backgrounds, glowing orbs, and grid tunnels removed.
+   The screen is a sleek, hyper-focused black space so profiles dominate the screen!
+   ========================================================== */
+.ransom-bg,
+.ransom-bg-ambience,
+.mv-orbs-container,
+.mv-grid-tunnel {
+  display: none !important;
+}
+
+/* ==========================================================
+   LAYER 8 — FULLSCREEN BLACK & WHITE MODES ("I Got Black, I Got White")
+   Instead of card divs, the entire screen flips between pitch black
+   and blinding white with heavy music-video bass shockwaves!
+   ========================================================== */
+
+/* ─── Full-Screen Kinetic Impact ("I Got Black") ──────────────── */
+.ransom-loader-wrapper.screen-black-mode,
+.ransom-loader-wrapper.stage-black {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* ─── Full-Screen White Mode ("I Got White") ──────────────── */
+.ransom-loader-wrapper.screen-white-mode,
+.ransom-loader-wrapper.stage-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.ransom-loader-wrapper.screen-white-mode .mv-logo-watermark span {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.ransom-loader-wrapper.screen-white-mode .mv-progress-bar {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.ransom-loader-wrapper.screen-white-mode .mv-progress-fill {
+  background: #000000;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ─── Center Kinetic Typography (No Div Boxes / Borders) ─── */
+.mv-fullscreen-bw-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+  user-select: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.mv-fullscreen-bw-title .bw-title-sub {
+  font-size: clamp(0.85rem, 2.5vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  animation: bwTitleSubPunch 0.28s ease-out both;
+}
+
+.mv-fullscreen-bw-title .bw-title-main {
+  font-size: clamp(3.5rem, 12vw, 9.5rem);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  animation: bwTitleMainPunch 0.36s cubic-bezier(0.175, 0.885, 0.32, 1.25) both;
+}
+
+/* Black Screen Mode: Pure Stark White Typography */
+.mv-fullscreen-bw-title.title-black .bw-title-sub {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.mv-fullscreen-bw-title.title-black .bw-title-main {
+  color: #ffffff;
+  text-shadow: 
+    0 0 35px rgba(255, 255, 255, 0.75),
+    0 0 80px rgba(255, 255, 255, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.9);
+}
+
+/* White Screen Mode: Deep Pitch-Black Typography on Pure White Background */
+.mv-fullscreen-bw-title.title-white .bw-title-sub {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.mv-fullscreen-bw-title.title-white .bw-title-main {
+  color: #000000;
+  text-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes bwTitleMainPunch {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(24px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bwTitleSubPunch {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+
+/* ==========================================================
+   TRANSITION FLASH + DIAGONAL SLASH FX
+   ========================================================== */
+.line-transition-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  overflow: hidden;
+}
+.transition-color-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: cinematicAuraBreathe 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cinematicAuraBreathe {
+  0%   { opacity: 0; transform: scale(0.94); }
+  30%  { opacity: 0.85; transform: scale(1.03); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* ==========================================================
+   AUDIO SHOCKWAVE DETONATION RINGS (NO LINES — REAL SONIC BURST)
+   ========================================================== */
+.mv-shockwave-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.mv-shockwave-ring {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mv-shockwave-ring.ring-1 {
+  border: 2.5px solid var(--stage-accent, #ff4d8d);
+  animation: shockwaveExpand1 0.7s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+  box-shadow: 0 0 35px var(--stage-accent, #ff4d8d), inset 0 0 20px var(--stage-accent, #ff4d8d);
+}
+
+.mv-shockwave-ring.ring-2 {
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  animation: shockwaveExpand2 0.9s 0.05s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+  box-shadow: 0 0 45px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes shockwaveExpand1 {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.2);
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 0.65;
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(9);
+    filter: blur(5px);
+  }
+}
+
+@keyframes shockwaveExpand2 {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.2);
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(12);
+    filter: blur(8px);
+  }
+}
+
+/* ==========================================================
+   LIVE AUDIO SPECTRUM EQUALIZER BARS (130 BPM REACTIVE HUD)
+   ========================================================== */
+.mv-equalizer-bars {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3.5px;
+  height: 38px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+.eq-bar {
+  width: 3.5px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.25), #ffffff);
+  border-radius: 2px;
+  height: 6px;
+  animation: eqBounce 0.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--bar-i, 0) * -0.065s);
+  transform-origin: bottom;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+}
+
+@keyframes eqBounce {
+  0%   { height: 5px; opacity: 0.35; }
+  50%  { height: 20px; opacity: 0.8; }
+  100% { height: 34px; opacity: 1; }
+}
+
+.mv-equalizer-bars.beat-spike .eq-bar {
+  animation-duration: 0.12s;
+  box-shadow: 0 0 16px #ffffff, 0 0 30px var(--stage-accent, #ff4d8d);
+  background: #ffffff;
+}
+
+/* ==========================================================
+   MINIMALIST PROFESSIONAL RANK PLATE (CONNECTED TO IMAGE)
+   ========================================================== */
+.minimal-rank-plate-anchor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  pointer-events: none;
+  margin-bottom: -1px; /* Seamless connection to photo */
+  width: 100%;
+  animation: minPlateReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smoked Obsidian Plaque with Permanent Radiant Border Glow (GPU Optimized) */
+.minimal-rank-plate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 26px;
+  background: rgba(14, 2, 11, 0.95);
+  /* Steady radiant dark-pinkish glowing border (no on-off effects) */
+  border: 1.5px solid rgba(255, 77, 141, 0.85);
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(255, 77, 141, 0.7),
+              0 0 32px rgba(194, 24, 91, 0.5),
+              0 0 50px rgba(219, 39, 119, 0.3),
+              0 10px 30px rgba(0, 0, 0, 0.95),
+              inset 0 0 12px rgba(255, 77, 141, 0.25);
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Minimalist Glowing Diamond Pip */
+.min-plate-pip {
+  width: 5px;
+  height: 5px;
+  background: #ff4d8d;
+  transform: rotate(45deg);
+  box-shadow: 0 0 6px #ff4d8d, 0 0 14px rgba(255, 77, 141, 0.85);
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+/* Clean, Tracked Luxury Typography */
+.min-plate-title {
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 30%, #ffd4e5 70%, #ff8db3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 77, 141, 0.55));
+  white-space: nowrap;
+}
+
+/* Hairline Minimal Separator */
+.min-plate-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 77, 141, 0.45);
+  margin: 0 12px;
+  flex-shrink: 0;
+}
+
+/* Minimal Index Label */
+.min-plate-index {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 184, 208, 0.85);
+  flex-shrink: 0;
+}
+
+/* Minimalist Connector Stem: Anchors Plate Directly to Photo with Neon Glow */
+.min-plate-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 12px;
+  position: relative;
+  pointer-events: none;
+}
+
+.connector-stem {
+  width: 1.5px;
+  flex: 1;
+  background: #ff4d8d;
+  box-shadow: 0 0 8px #ff4d8d, 0 0 16px rgba(194, 24, 91, 0.65);
+}
+
+.connector-joint {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px #ffffff, 0 0 12px #ff4d8d, 0 0 20px #c2185b;
+}
+
+/* Photo Media Container */
+.photo-media-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+}
+
+/* Animations */
+@keyframes minPlateReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ambient Backglow behind photo */
+/* Ambient Backglow removed */
+.lyric-photo-ambient-pulse { display: none; }
+
+.line-transition-fx.stage-want .transition-color-flash,
+.line-transition-fx.stage-ghost  .transition-color-flash,
+.line-transition-fx.stage-blow   .transition-color-flash,
+.line-transition-fx.stage-ransom .transition-color-flash,
+.line-transition-fx.stage-gone   .transition-color-flash,
+.line-transition-fx.stage-black,
+.line-transition-fx.stage-white,
+.line-transition-fx.stage-intro  { display: none; }
+
+/* ==========================================================
+   LYRICS STAGE — 3D PERSPECTIVE CONTAINER & CAMERA RIG
+   ========================================================== */
+
+/* ─── 3D Camera Rig: Cinematic Handheld Recoil & Jolt System ─── */
+.mv-camera-rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 15;
+  will-change: transform;
+}
+
+.mv-camera-rig.stage-want {
+  animation: camRecoilDown 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mv-camera-rig.stage-ghost {
+  animation: camRecoilRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mv-camera-rig.stage-blow {
+  animation: camRecoilUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mv-camera-rig.stage-ransom {
+  animation: camRecoilDown 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mv-camera-rig.stage-gone {
+  animation: camRecoilZoom 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── 3D Direct Perspective Stage (Smooth Direct GPU Mouse Parallax) ─── */
+.lyrics-stage-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  z-index: 15;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ─── 3D Profile Card: Pure CSS Smooth Layout Transitions (NO @keyframes on card) ─── */
+.lyric-card-3d {
+  position: absolute;
+  width: 90vw;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout style;
+  will-change: transform, opacity;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 0, -100px) scale(0.85);
+  z-index: 1;
+}
+
+/* ─── Stage Coordinates Choreography (Pure Continuous Interpolation) ─── */
+
+/* 1. Step: want (Founder Center Stage) */
+.lyric-card-3d.profile-card-1.step-state-want {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 10;
+}
+
+/* 2. Step: ghost (Supreme Center Stage, Founder to Left Flank) */
+.lyric-card-3d.profile-card-2.step-state-ghost {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 10;
+}
+.lyric-card-3d.profile-card-1.step-state-ghost {
+  opacity: 0.38;
+  pointer-events: none;
+  transform: translate3d(-32vw, 4vh, -140px) rotateX(5deg) rotateY(22deg) rotateZ(-4deg) scale(0.82);
+  z-index: 5;
+}
+
+/* 3. Step: blow (Owner Center Stage, Supreme to Right Flank, Founder Deep Left) */
+.lyric-card-3d.profile-card-3.step-state-blow {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 30px) scale(1.04);
+  z-index: 10;
+}
+.lyric-card-3d.profile-card-2.step-state-blow {
+  opacity: 0.32;
+  pointer-events: none;
+  transform: translate3d(36vw, -12vh, -180px) rotateX(8deg) rotateY(-22deg) rotateZ(6deg) scale(0.74);
+  z-index: 4;
+}
+.lyric-card-3d.profile-card-1.step-state-blow {
+  opacity: 0.25;
+  pointer-events: none;
+  transform: translate3d(-38vw, -18vh, -240px) rotateX(10deg) rotateY(26deg) rotateZ(-7deg) scale(0.66);
+  z-index: 3;
+}
+
+/* 4. Step: ransom (Co-Founder Center Stage, Owner Plunges Down, Flanks remain) */
+.lyric-card-3d.profile-card-4.step-state-ransom {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 10;
+}
+.lyric-card-3d.profile-card-3.step-state-ransom {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 85vh, -140px) rotateX(24deg) scale(0.65);
+  z-index: 2;
+}
+.lyric-card-3d.profile-card-2.step-state-ransom {
+  opacity: 0.32;
+  pointer-events: none;
+  transform: translate3d(36vw, -12vh, -180px) rotateX(8deg) rotateY(-22deg) rotateZ(6deg) scale(0.74);
+  z-index: 4;
+}
+.lyric-card-3d.profile-card-1.step-state-ransom {
+  opacity: 0.25;
+  pointer-events: none;
+  transform: translate3d(-38vw, -18vh, -240px) rotateX(10deg) rotateY(26deg) rotateZ(-7deg) scale(0.66);
+  z-index: 3;
+}
+
+/* 5. Step: gone (Co-Owner Center Stage, Co-Founder Flips Left, Flanks remain) */
+.lyric-card-3d.profile-card-5.step-state-gone {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 10;
+}
+.lyric-card-3d.profile-card-4.step-state-gone {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-45vw, -4vh, -180px) rotateY(-95deg) scale(0.6);
+  z-index: 2;
+}
+.lyric-card-3d.profile-card-3.step-state-gone {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 85vh, -140px) scale(0.65);
+  z-index: 1;
+}
+.lyric-card-3d.profile-card-2.step-state-gone {
+  opacity: 0.32;
+  pointer-events: none;
+  transform: translate3d(36vw, -12vh, -180px) rotateX(8deg) rotateY(-22deg) rotateZ(6deg) scale(0.74);
+  z-index: 4;
+}
+.lyric-card-3d.profile-card-1.step-state-gone {
+  opacity: 0.25;
+  pointer-events: none;
+  transform: translate3d(-38vw, -18vh, -240px) rotateX(10deg) rotateY(26deg) rotateZ(-7deg) scale(0.66);
+  z-index: 3;
+}
+
+/* ==========================================================
+   DYNAMIC 3D ENTRANCE KEYFRAMES (Applied cleanly to photo container)
+   ========================================================== */
+.lyric-card-3d.profile-card-1.step-state-want .lyric-photo-container {
+  animation: mvEntranceFromUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lyric-card-3d.profile-card-2.step-state-ghost .lyric-photo-container {
+  animation: mvEntranceFromRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lyric-card-3d.profile-card-3.step-state-blow .lyric-photo-container {
+  animation: mvEntranceFromDown 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lyric-card-3d.profile-card-4.step-state-ransom .lyric-photo-container {
+  animation: mvEntranceFromTop 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lyric-card-3d.profile-card-5.step-state-gone .lyric-photo-container {
+  animation: mvEntranceFlipIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mvEntranceFromUp {
+  0% {
+    transform: translate3d(0, -75vh, 180px) rotateX(-20deg) scale(0.75);
+    opacity: 0;
+  }
+  70% {
+    transform: translate3d(0, 10px, 12px) rotateX(2deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mvEntranceFromRight {
+  0% {
+    transform: translate3d(85vw, 0, 140px) rotateY(-30deg) rotateZ(3deg) scale(0.78);
+    opacity: 0;
+  }
+  72% {
+    transform: translate3d(-10px, 0, 10px) rotateY(2deg) scale(1.018);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mvEntranceFromDown {
+  0% {
+    transform: translate3d(0, 75vh, -120px) rotateX(22deg) scale(0.72);
+    opacity: 0;
+  }
+  68% {
+    transform: translate3d(0, -14px, 40px) rotateX(-3deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 20px) rotateX(0deg) scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes mvEntranceFromTop {
+  0% {
+    transform: translate3d(0, -75vh, 180px) rotateX(-22deg) scale(0.75);
+    opacity: 0;
+  }
+  70% {
+    transform: translate3d(0, 10px, 12px) rotateX(2deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mvEntranceFlipIn {
+  0% {
+    transform: translate3d(45vw, 4vh, -180px) rotateY(95deg) scale(0.6);
+    opacity: 0;
+  }
+  72% {
+    transform: translate3d(-8px, 0, 14px) rotateY(-4deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ─── Camera Recoil Transitions (Subtle Handheld Impact) ─── */
+@keyframes camRecoilDown {
+  0%   { transform: translate3d(0, -14px, 20px) rotateX(1.5deg) scale(1.012); }
+  60%  { transform: translate3d(0, 3px, -4px) rotateX(-0.3deg) scale(0.998); }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+}
+
+@keyframes camRecoilRight {
+  0%   { transform: translate3d(-18px, 0, 20px) rotateY(-1.5deg) scale(1.012); }
+  60%  { transform: translate3d(3px, 0, -4px) rotateY(0.3deg) scale(0.998); }
+  100% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+}
+
+@keyframes camRecoilUp {
+  0%   { transform: translate3d(0, 16px, 25px) rotateX(-1.8deg) scale(1.015); }
+  60%  { transform: translate3d(0, -3px, -4px) rotateX(0.3deg) scale(0.998); }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+}
+
+@keyframes camRecoilLeft {
+  0%   { transform: translate3d(18px, 0, 20px) rotateY(1.5deg) scale(1.012); }
+  60%  { transform: translate3d(-3px, 0, -4px) rotateY(-0.3deg) scale(0.998); }
+  100% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+}
+
+@keyframes camRecoilZoom {
+  0%   { transform: scale(1.035) translateZ(30px) rotateZ(-0.6deg); }
+  60%  { transform: scale(0.995) translateZ(-6px) rotateZ(0.1deg); }
+  100% { transform: scale(1) translateZ(0) rotateZ(0deg); }
+}
+
+/* Universal type structure */
+.lyric-line-main {
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.22em;
+}
+.lyric-line-sub {
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: clamp(1.5rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.22em;
+}
+
+/* Engraved metadata tag */
+.lyric-engraved {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: engravedReveal 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes engravedReveal {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.engraved-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--stage-accent, #ff4d8d);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.engraved-detail {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.38);
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   ========================================================== */
+.line-typing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.22em;
+}
+.typing-word {
+  display: inline-block;
+  color: #fff;
+  animation: typeKeySnap 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  transform-origin: center bottom;
+  text-shadow:
+    0 1px 0 #d9246d, 0 2px 0 #b81b5c, 0 3px 0 #941047, 0 4px 0 #6e0a34,
+    0 6px 18px rgba(0,0,0,0.9), 0 0 40px rgba(255,42,110,0.9);
+}
+@keyframes typeKeySnap {
+  0%   { opacity: 0; transform: scale(0.8) translateY(6px); }
+  70%  { transform: scale(1.06) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.typing-word.is-typing-current {
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255,255,255,0.95), 0 0 60px rgba(255,42,110,1);
+  transform: scale(1.1) translateY(-3px);
+}
+.typing-caret {
+  display: inline-block;
+  width: 4px; height: 0.85em;
+  background: #fff;
+  border-radius: 2px;
+  margin-left: 7px; margin-right: 2px;
+  vertical-align: middle;
+  animation: caretBlink 0.45s infinite alternate ease-in-out;
+  box-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 22px rgba(255,42,110,0.85);
+}
+.typing-caret.caret-standby { margin-left: 0; margin-right: 10px; }
+@keyframes caretBlink {
+  0%   { opacity: 1; transform: scaleY(1); }
+  60%  { opacity: 0.15; transform: scaleY(0.85); }
+  100% { opacity: 0.15; }
+}
+
+/* ==========================================================
+   ANIMATION 2 — GHOST LASER LINE  (LINE 2: GHOST & PHANTOM)
+   ========================================================== */
+.line-whiteline {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.22em;
+}
+.whiteline-laser {
+  display: inline-block;
+  width: 4px; height: 0.88em;
+  background: #fff;
+  border-radius: 2px;
+  margin-left: 7px; margin-right: 5px;
+  vertical-align: middle;
+  box-shadow: 0 0 12px #fff, 0 0 25px #fff, 0 0 45px rgba(0,229,255,0.95), 0 0 70px rgba(0,229,255,0.7);
+  animation: whiteLaserPulse 0.4s infinite alternate ease-in-out;
+}
+.whiteline-laser.whiteline-standby { margin-left: 0; margin-right: 10px; }
+@keyframes whiteLaserPulse {
+  0%   { opacity: 1; transform: scaleY(1); filter: brightness(1.8); }
+  60%  { opacity: 0.2; transform: scaleY(0.85); }
+  100% { opacity: 0.2; filter: brightness(1.2); }
+}
+.whiteline-word { display: inline-block; position: relative; will-change: transform, opacity; color: #e0f7fa; }
+.whiteline-word.word-waiting  { opacity: 0; visibility: hidden; transform: translateX(-28px) scaleX(0.65); }
+.whiteline-word.word-active {
+  visibility: visible;
+  animation: emergeFromWhiteLine 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  text-shadow: 0 1px 0 #0097a7, 0 2px 0 #00838f, 0 3px 0 #006064, 0 5px 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,229,255,0.8);
+}
+.lyric-line-sub .whiteline-word.word-active {
+  color: #b2ebf2;
+  text-shadow: 0 1px 0 #00838f, 0 2px 0 #006064, 0 4px 16px rgba(0,0,0,0.85), 0 0 28px rgba(0,229,255,0.65);
+}
+@keyframes emergeFromWhiteLine {
+  0%   { opacity: 0; transform: translateX(-18px) scale(0.9); }
+  30%  { opacity: 1; }
+  70%  { transform: translateX(3px) scale(1.05); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+.whiteline-word.word-current-highlight {
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255,255,255,0.95), 0 0 60px rgba(0,229,255,1);
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* ==========================================================
+   ANIMATION 3 — KINETIC SLAM DROP  (LINE 3: 'BOUT TO BLOW)
+   ========================================================== */
+.line-drop-from-up {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.22em;
+}
+.drop-from-up-word { display: inline-block; will-change: transform, opacity; color: #fff8e1; }
+.drop-from-up-word.word-waiting { opacity: 0; visibility: hidden; transform: translateY(-100px); }
+.drop-from-up-word.word-active {
+  visibility: visible;
+  animation: dropFromUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+  text-shadow: 0 1px 0 #e65100, 0 2px 0 #bf360c, 0 3px 0 #870000, 0 5px 18px rgba(0,0,0,0.9), 0 0 40px rgba(255,132,0,0.9);
+}
+.lyric-line-sub .drop-from-up-word.word-active {
+  color: #ffe0b2;
+  text-shadow: 0 1px 0 #f57c00, 0 2px 0 #e65100, 0 3px 0 #bf360c, 0 5px 18px rgba(0,0,0,0.9), 0 0 32px rgba(255,179,0,0.8);
+}
+@keyframes dropFromUp {
+  0%   { opacity: 0; transform: translateY(-60px) scaleY(1.25); }
+  60%  { opacity: 1; transform: translateY(5px) scaleY(0.94); }
+  80%  { transform: translateY(-3px) scaleY(1.02); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+.drop-from-up-word.word-current-highlight {
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255,255,255,0.95), 0 0 60px rgba(255,132,0,1);
+  transform: scale(1.14) translateY(-3px);
+}
+
+/* ==========================================================
+   ANIMATION 4 — 3D SPLIT-FLAP FLIP  (LINE 4: RANSOM)
+   ========================================================== */
+.line-flip-3d {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.22em;
+}
+.flip-word { display: inline-block; will-change: transform, opacity; color: #f3e5f5; transform-style: preserve-3d; }
+.flip-word.word-waiting { opacity: 0; visibility: hidden; }
+.flip-word.word-active {
+  visibility: visible;
+  animation: flip3DDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  text-shadow: 0 1px 0 #7b1fa2, 0 2px 0 #6a1b9a, 0 3px 0 #4a148c, 0 4px 0 #311b92, 0 6px 20px rgba(0,0,0,0.9), 0 0 40px rgba(186,104,200,0.9);
+}
+.lyric-line-sub .flip-word.word-active {
+  color: #e1bee7;
+  text-shadow: 0 1px 0 #6a1b9a, 0 2px 0 #4a148c, 0 4px 16px rgba(0,0,0,0.85), 0 0 28px rgba(186,104,200,0.7);
+}
+@keyframes flip3DDown {
+  0%   { opacity: 0; transform: perspective(700px) rotateX(100deg) translateY(-28px) translateZ(50px); filter: brightness(2); }
+  60%  { transform: perspective(700px) rotateX(-14deg) translateY(3px) translateZ(12px); }
+  100% { opacity: 1; transform: perspective(700px) rotateX(0deg) translateY(0) translateZ(0); filter: brightness(1); }
+}
+.flip-word.word-current-highlight {
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255,255,255,0.95), 0 0 55px rgba(218,112,214,1);
+  transform: scale(1.12) translateY(-3px);
+}
+
+/* ==========================================================
+   ANIMATION 5 — HYPERSPACE WARP ZOOM  (LINE 5: I'M GONE)
+   ========================================================== */
+.line-warp-zoom {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.22em;
+}
+.warp-word { display: inline-block; will-change: transform, opacity; color: #fff; }
+.warp-word.word-waiting { opacity: 0; visibility: hidden; }
+.warp-word.word-active {
+  visibility: visible;
+  animation: warpSpaceZoom 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  text-shadow: 0 1px 0 #90caf9, 0 2px 0 #42a5f5, 0 3px 0 #1565c0, 0 6px 22px rgba(0,0,0,0.9), 0 0 40px rgba(255,255,255,0.95), 0 0 80px rgba(112,144,255,0.9);
+}
+@keyframes warpSpaceZoom {
+  0%   { opacity: 0; transform: scale(0.1) translateZ(-900px); filter: blur(18px) brightness(4); letter-spacing: 0.8em; }
+  50%  { opacity: 1; filter: blur(0); }
+  70%  { transform: scale(1.06) translateZ(0); letter-spacing: inherit; }
+  100% { opacity: 1; transform: scale(1) translateZ(0); letter-spacing: inherit; }
+}
+.warp-word.word-current-highlight {
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255,255,255,1), 0 0 90px rgba(112,144,255,1);
+  transform: scale(1.2);
+}
+
+/* ==========================================================
+   LOGO WATERMARK
+   ========================================================== */
+.mv-logo-watermark {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.mv-logo-watermark.hidden { opacity: 0; }
+.mv-logo-watermark img {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,77,141,0.45);
+  object-fit: cover;
+  filter: brightness(0.85);
+}
+.mv-logo-watermark span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   PROGRESS BAR
+   ========================================================== */
+.mv-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  z-index: 30;
+  overflow: hidden;
+}
+.mv-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--stage-accent, #ff4d8d), var(--stage-accent2, #c2185b));
+  transition: width 0.15s linear, background 0.9s ease;
+  box-shadow: 0 0 8px var(--stage-accent, #ff4d8d), 0 0 20px var(--stage-accent, #ff4d8d);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ==========================================================
+   INITIAL ENTRY GATE (Displayed on initial load before start)
+   ========================================================== */
+.ransom-entry-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  background: radial-gradient(circle at center, rgba(30, 4, 22, 0.45) 0%, #000000 70%);
+  animation: entryGateFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes entryGateFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.entry-gate-logo-wrapper {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: entryLogoFloat 3.8s ease-in-out infinite alternate;
+}
+
+.entry-gate-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 77, 141, 0.65);
+  box-shadow: 0 0 35px rgba(255, 77, 141, 0.45),
+              inset 0 0 15px rgba(255, 77, 141, 0.3);
+  background: #0f020a;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes entryLogoFloat {
+  0% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 0 15px rgba(255, 77, 141, 0.3));
+  }
+  100% {
+    transform: translateY(-8px);
+    filter: drop-shadow(0 0 30px rgba(255, 77, 141, 0.65));
+  }
+}
+
+.ransom-enter-btn,
+.ransom-start-btn {
+  pointer-events: auto;
+  background: rgba(18, 2, 14, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 77, 141, 0.85);
+  padding: 14px 48px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9),
+              0 0 25px rgba(255, 77, 141, 0.5),
+              inset 0 0 12px rgba(255, 77, 141, 0.2);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: enterBtnGlowPulse 2.4s infinite ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.ransom-enter-btn::before,
+.ransom-start-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.6s ease;
+}
+
+.ransom-enter-btn:hover::before,
+.ransom-start-btn:hover::before {
+  left: 100%;
+}
+
+.ransom-enter-btn:hover,
+.ransom-start-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: #ff4d8d;
+  box-shadow: 0 12px 40px rgba(255, 77, 141, 0.75),
+              0 0 45px rgba(255, 77, 141, 0.65);
+  color: #ffffff;
+}
+
+.ransom-enter-btn:active,
+.ransom-start-btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 20px rgba(255, 77, 141, 0.5);
+}
+
+.ransom-enter-btn:focus-visible,
+.ransom-start-btn:focus-visible {
+  outline: 2px solid #ff4d8d;
+  outline-offset: 4px;
+}
+
+@keyframes enterBtnGlowPulse {
+  0%   { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 77, 141, 0.4); }
+  50%  { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9), 0 0 36px rgba(255, 77, 141, 0.8); }
+  100% { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 77, 141, 0.4); }
+}
+
+.ransom-start-overlay {
+  display: none !important;
+}
+
+.start-hint {
+  display: none !important;
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ransom-bg, .ransom-bg-ambience, .mv-fullscreen-bw-title,
+  .lyric-card-3d, .mv-orb, .mv-scanlines, .mv-noise, .mv-chroma,
+  .mv-grid-tunnel::before, .whiteline-word, .drop-from-up-word,
+  .flip-word, .warp-word, .typing-word {
+    transition-duration: 0.2s !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* ==========================================================
+   OWNER PHOTOS RENDERING (NO BACKGROUND / CLEAN VOID)
+   ========================================================== */
+.lyric-photo-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.lyric-photo-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lyric-photo-wrapper.is-active-card {
+  animation: photoDynamicFloat 4.2s ease-in-out infinite alternate;
+}
+
+.photo-media-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  transform: translateZ(0);
+  transition: transform 0.08s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lyric-photo {
+  max-width: min(85vw, 620px);
+  max-height: min(53vh, 460px);
+  display: block;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Ultra-smooth radiant dark-pinkish border glow - optimized high-fillrate GPU shader */
+  filter: drop-shadow(0 0 8px rgba(255, 77, 141, 0.98))
+          drop-shadow(0 0 26px rgba(219, 39, 119, 0.72))
+          drop-shadow(0 18px 45px rgba(0, 0, 0, 0.95));
+  will-change: transform;
+}
+
+/* Background flanking cards: optimized 2-pass glow so GPU never bottlenecks */
+.lyric-card-3d:not(.is-active) .lyric-photo {
+  filter: drop-shadow(0 0 6px rgba(255, 77, 141, 0.6))
+          drop-shadow(0 14px 28px rgba(0, 0, 0, 0.75));
+}
+
+/* ─── 808 Bass Kick Punch (Direct Sub-Layer Only - Zero Animation Clashing) ─── */
+.lyrics-stage-3d.beat-pulse .lyric-card-3d.is-active .photo-media-container,
+.ransom-loader-wrapper.beat-pulse .lyric-card-3d.is-active .photo-media-container {
+  transform: scale(1.025) translateZ(16px);
+}
+
+.lyrics-stage-3d.beat-pulse .lyric-card-3d.is-active .minimal-rank-plate,
+.ransom-loader-wrapper.beat-pulse .lyric-card-3d.is-active .minimal-rank-plate {
+  transform: scale(1.02);
+  transition: transform 0.08s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes photoDynamicFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1);
+  }
+  33% {
+    transform: translate3d(-5px, -12px, 14px) rotateZ(-0.6deg) scale(1.012);
+  }
+  66% {
+    transform: translate3d(5px, -5px, 8px) rotateZ(0.5deg) scale(1.008);
+  }
+  100% {
+    transform: translate3d(0, 8px, -8px) rotateZ(0deg) scale(0.994);
+  }
+}
+
+/* ==========================================================
+   FLOATING EDITORIAL LUXURY SKIP BUTTON
+   Allows instantly skipping the entry gate & 13s music video
+   ========================================================== */
+.ransom-skip-btn {
+  position: fixed;
+  top: 28px;
+  right: 32px;
+  z-index: 1000000;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(14, 14, 18, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'JetBrains Mono', 'Space Grotesk', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+}
+
+.ransom-skip-btn:hover {
+  background: rgba(255, 77, 141, 0.18);
+  border-color: rgba(255, 77, 141, 0.65);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 77, 141, 0.4);
+  transform: translateY(-2px);
+}
+
+.ransom-skip-btn:active {
+  transform: translateY(0);
+}
+
+.skip-btn-label {
+  display: inline-block;
+}
+
+.skip-btn-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.65);
+  transition: all 0.22s ease;
+}
+
+.ransom-skip-btn:hover .skip-btn-kbd {
+  border-color: rgba(255, 77, 141, 0.5);
+  color: #ffffff;
+}
+
+.skip-btn-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #ff4d8d;
+}
+
+.ransom-skip-btn:hover .skip-btn-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .ransom-skip-btn {
+    top: 16px;
+    right: 16px;
+    padding: 7px 13px;
+    font-size: 10px;
+    gap: 6px;
+  }
+}
+
+
